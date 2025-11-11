@@ -1,11 +1,15 @@
 import streamlit as st
 import random
 import pandas as pd
-import plotly.express as px
+import plotly.express as px   # <--- Stelle sicher, dass Plotly installiert ist!
 
-st.set_page_config(page_title="Imposter ohne Wort", page_icon="🕵️‍♂️", layout="centered")
+st.set_page_config(
+    page_title="Imposter ohne Wort",
+    page_icon="🕵️‍♂️",
+    layout="centered"
+)
 
-# --- SESSION STATE INITIALISIEREN ---
+# --- SESSION STATE INITIALISIERUNG ---
 if "phase" not in st.session_state:
     st.session_state.phase = "setup"
 if "num_players" not in st.session_state:
@@ -64,6 +68,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
 
 # --- PHASE 1: ANZAHL SPIELER ---
 if st.session_state.phase == "setup":
